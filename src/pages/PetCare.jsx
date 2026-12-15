@@ -90,6 +90,15 @@ export default function PetCare({ onBack }) {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
+  // กลับไป Dashboard พร้อมระบบสำรอง
+  const handleBack = () => {
+    if (typeof onBack === "function") {
+      onBack();
+    } else {
+      window.location.href = "/";
+    }
+  };
+
   const loadPetCare = useCallback(() => {
     setLoading(true);
     setError("");
@@ -187,15 +196,11 @@ export default function PetCare({ onBack }) {
         (item) => item.userId === userId
       );
 
-      let updatedPetCare;
-
-      if (existingIndex >= 0) {
-        updatedPetCare = allPetCare.map((item, index) =>
-          index === existingIndex ? updatedCare : item
-        );
-      } else {
-        updatedPetCare = [...allPetCare, updatedCare];
-      }
+      const updatedPetCare = existingIndex >= 0
+        ? allPetCare.map((item, index) =>
+            index === existingIndex ? updatedCare : item
+          )
+        : [...allPetCare, updatedCare];
 
       const success = saveData("pet_care", updatedPetCare);
 
@@ -229,7 +234,7 @@ export default function PetCare({ onBack }) {
         <div>
           <button
             type="button"
-            onClick={onBack}
+            onClick={handleBack}
             style={{
               padding: "10px 18px",
               marginBottom: "16px",
@@ -347,13 +352,15 @@ export default function PetCare({ onBack }) {
                 {action.description}
               </span>
               <span className="pet-care-action-gain">
-                +{action.amount} {action.stat === "hunger"
-                  ? "ความอิ่ม"
-                  : action.stat === "happiness"
-                    ? "ความสุข"
-                    : action.stat === "cleanliness"
-                      ? "ความสะอาด"
-                      : "พลังงาน"}
+                +{action.amount} {
+                  action.stat === "hunger"
+                    ? "ความอิ่ม"
+                    : action.stat === "happiness"
+                      ? "ความสุข"
+                      : action.stat === "cleanliness"
+                        ? "ความสะอาด"
+                        : "พลังงาน"
+                }
               </span>
             </button>
           ))}
