@@ -17,13 +17,13 @@ import { getData, saveData } from "./utils/storage";
 function App() {
   const [page, setPage] = useState(() => {
     const currentUser = getData("currentUser", null);
-
     const savedPage = localStorage.getItem("currentPage");
 
-    const allowedPages = [
-      "home",
-      "login",
-      "register",
+    if (window.location.pathname === "/reset-password") {
+      return "home";
+    }
+
+    const privatePages = [
       "dashboard",
       "timer",
       "history",
@@ -32,89 +32,68 @@ function App() {
       "pet-care",
     ];
 
-    if (window.location.pathname === "/reset-password") {
-      return "home";
-    }
-
     if (currentUser) {
-      const privatePages = [
-        "dashboard",
-        "timer",
-        "history",
-        "planner",
-        "pets",
-        "pet-care",
-      ];
-
       return privatePages.includes(savedPage)
         ? savedPage
         : "dashboard";
     }
 
-    return allowedPages.includes(savedPage) &&
-      ["home", "login", "register"].includes(savedPage)
+    return ["home", "login", "register"].includes(savedPage)
       ? savedPage
       : "home";
   });
 
-  const [loading, setLoading] = useState(false);
-
+  const [loading] = useState(false);
   const currentUser = getData("currentUser", null);
 
   useEffect(() => {
-    if (!loading && page !== "reset-password") {
+    if (!loading) {
       localStorage.setItem("currentPage", page);
     }
   }, [page, loading]);
+
+  const goToPage = (nextPage) => {
+    localStorage.setItem("currentPage", nextPage);
+    setPage(nextPage);
+  };
 
   const handleLogin = (user) => {
     if (user) {
       saveData("currentUser", user);
     }
-
-    setPage("dashboard");
+    goToPage("dashboard");
   };
 
   const handleLogout = () => {
-    removeCurrentUser();
+    localStorage.removeItem("studypaws_currentUser");
     localStorage.removeItem("currentPage");
     setPage("home");
   };
 
-  function removeCurrentUser() {
-    localStorage.removeItem("studypaws_currentUser");
-  }
-
   if (loading) {
     return (
-      <div
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#fff9f0",
-          fontSize: "18px",
-        }}
-      >
+      <div style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#fff9f0",
+        fontSize: "18px",
+      }}>
         🐰 Loading StudyPaws...
       </div>
     );
   }
 
   if (page === "reset-password") {
-    return (
-      <ResetPassword
-        onLogin={() => setPage("login")}
-      />
-    );
+    return <ResetPassword onLogin={() => goToPage("login")} />;
   }
 
   if (page === "login") {
     return (
       <Login
-        onBack={() => setPage("home")}
-        onRegister={() => setPage("register")}
+        onBack={() => goToPage("home")}
+        onRegister={() => goToPage("register")}
         onLogin={handleLogin}
       />
     );
@@ -123,27 +102,20 @@ function App() {
   if (page === "register") {
     return (
       <Register
-        onBack={() => setPage("home")}
-        onLogin={() => setPage("login")}
+        onBack={() => goToPage("home")}
+        onLogin={() => goToPage("login")}
       />
     );
   }
 
   if (
     !currentUser &&
-    [
-      "dashboard",
-      "timer",
-      "history",
-      "planner",
-      "pets",
-      "pet-care",
-    ].includes(page)
+    ["dashboard", "timer", "history", "planner", "pets", "pet-care"].includes(page)
   ) {
     return (
       <Login
-        onBack={() => setPage("home")}
-        onRegister={() => setPage("register")}
+        onBack={() => goToPage("home")}
+        onRegister={() => goToPage("register")}
         onLogin={handleLogin}
       />
     );
@@ -153,11 +125,11 @@ function App() {
     return (
       <Dashboard
         onLogout={handleLogout}
-        onTimer={() => setPage("timer")}
-        onHistory={() => setPage("history")}
-        onPlanner={() => setPage("planner")}
-        onPets={() => setPage("pets")}
-        onPetCare={() => setPage("pet-care")}
+        onTimer={() => goToPage("timer")}
+        onHistory={() => goToPage("history")}
+        onPlanner={() => goToPage("planner")}
+        onPets={() => goToPage("pets")}
+        onPetCare={() => goToPage("pet-care")}
       />
     );
   }
@@ -165,11 +137,11 @@ function App() {
   if (page === "timer") {
     return (
       <Timer
-        onBack={() => setPage("dashboard")}
-        onPlanner={() => setPage("planner")}
-        onHistory={() => setPage("history")}
-        onPets={() => setPage("pets")}
-        onPetCare={() => setPage("pet-care")}
+        onBack={() => goToPage("dashboard")}
+        onPlanner={() => goToPage("planner")}
+        onHistory={() => goToPage("history")}
+        onPets={() => goToPage("pets")}
+        onPetCare={() => goToPage("pet-care")}
       />
     );
   }
@@ -177,8 +149,8 @@ function App() {
   if (page === "history") {
     return (
       <History
-        onBack={() => setPage("dashboard")}
-        onPlanner={() => setPage("planner")}
+        onBack={() => goToPage("dashboard")}
+        onPlanner={() => goToPage("planner")}
       />
     );
   }
@@ -186,8 +158,8 @@ function App() {
   if (page === "planner") {
     return (
       <Planner
-        onBack={() => setPage("dashboard")}
-        onHistory={() => setPage("history")}
+        onBack={() => goToPage("dashboard")}
+        onHistory={() => goToPage("history")}
       />
     );
   }
@@ -195,36 +167,34 @@ function App() {
   if (page === "pets") {
     return (
       <Pets
-        onBack={() => setPage("dashboard")}
-        onPlanner={() => setPage("planner")}
-        onHistory={() => setPage("history")}
-        onPetCare={() => setPage("pet-care")}
+        onBack={() => goToPage("dashboard")}
+        onPlanner={() => goToPage("planner")}
+        onHistory={() => goToPage("history")}
+        onPetCare={() => goToPage("pet-care")}
       />
     );
   }
 
   if (page === "pet-care") {
-    return <PetCare />;
+    return (
+      <PetCare
+        onBack={() => goToPage("dashboard")}
+      />
+    );
   }
 
   return (
     <div className="app">
       <nav className="navbar">
-        <div className="logo" onClick={() => setPage("home")}>
+        <div className="logo" onClick={() => goToPage("home")}>
           🐾 StudyPaws
         </div>
 
         <div className="nav-links">
-          <button onClick={() => setPage("home")}>Home</button>
-
-          <button onClick={() => setPage("login")}>Planner</button>
-
-          <button onClick={() => setPage("login")}>History</button>
-
-          <button
-            className="login-btn"
-            onClick={() => setPage("login")}
-          >
+          <button onClick={() => goToPage("home")}>Home</button>
+          <button onClick={() => goToPage("login")}>Planner</button>
+          <button onClick={() => goToPage("login")}>History</button>
+          <button className="login-btn" onClick={() => goToPage("login")}>
             Log in
           </button>
         </div>
@@ -233,30 +203,21 @@ function App() {
       <main className="hero">
         <div className="hero-text">
           <p className="small-title">YOUR STUDY BESTIE 🐾</p>
-
           <h1>
             Study smarter,
             <br />
             <span>chill harder.</span>
           </h1>
-
           <p className="description">
             Plan your study sessions, stay focused,
             and grow with your cute study buddy.
           </p>
 
           <div className="buttons">
-            <button
-              className="primary-btn"
-              onClick={() => setPage("login")}
-            >
+            <button className="primary-btn" onClick={() => goToPage("login")}>
               Start studying ✨
             </button>
-
-            <button
-              className="secondary-btn"
-              onClick={() => setPage("login")}
-            >
+            <button className="secondary-btn" onClick={() => goToPage("login")}>
               Meet the pets 🐰
             </button>
           </div>
@@ -264,18 +225,13 @@ function App() {
 
         <div className="animal-card">
           <div className="sparkle">✦</div>
-
           <div className="animal">🐰</div>
-
           <h2>Mochi</h2>
-
           <p>Your study buddy</p>
-
           <div className="level">
             <span>Level 1</span>
             <span>0 / 100 XP</span>
           </div>
-
           <div className="progress">
             <div></div>
           </div>
