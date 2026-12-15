@@ -8,6 +8,7 @@
   --cafe-line: #dcd9d0;
   --cafe-sage: #a4ad91;
 
+  position: relative;
   width: 100%;
   min-height: 100vh;
   margin: 0 auto;
@@ -25,12 +26,23 @@
 }
 
 .pet-care-header {
+  position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   max-width: 1080px;
   margin: 0 auto 30px;
+}
+
+.pet-care-header button {
+  position: relative !important;
+  z-index: 30 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .pet-care-eyebrow {
@@ -140,12 +152,15 @@
   0%, 100% {
     transform: translateY(0) rotate(0deg) scale(1);
   }
+
   25% {
     transform: translateY(-12px) rotate(-8deg) scale(1.08);
   }
+
   50% {
     transform: translateY(0) rotate(0deg) scale(1);
   }
+
   75% {
     transform: translateY(-12px) rotate(8deg) scale(1.08);
   }
@@ -159,6 +174,7 @@
   0%, 100% {
     transform: translateY(0) scale(1);
   }
+
   50% {
     transform: translateY(-20px) scale(1.12);
   }
