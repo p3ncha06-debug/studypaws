@@ -81,7 +81,7 @@ function getStatusMessage(stats) {
   return "น้องสบายดี มาใช้เวลาด้วยกันนะ 💗";
 }
 
-export default function PetCare() {
+export default function PetCare({ onBack }) {
   const [stats, setStats] = useState(DEFAULT_STATS);
   const [pet, setPet] = useState("mochi");
   const [userId, setUserId] = useState(null);
@@ -166,7 +166,6 @@ export default function PetCare() {
       [action.stat]: clamp(current + action.amount),
     };
 
-    // การเล่นใช้พลังงาน 10 คะแนน
     if (action.id === "play") {
       nextStats.energy = clamp(stats.energy - 10);
     }
@@ -228,6 +227,24 @@ export default function PetCare() {
     <main className="pet-care-page">
       <header className="pet-care-header">
         <div>
+          <button
+            type="button"
+            onClick={onBack}
+            style={{
+              padding: "10px 18px",
+              marginBottom: "16px",
+              border: "none",
+              borderRadius: "14px",
+              background: "#fff0dc",
+              color: "#8b6548",
+              fontSize: "15px",
+              fontWeight: "600",
+              cursor: "pointer",
+            }}
+          >
+            ← Back to Dashboard
+          </button>
+
           <p className="pet-care-eyebrow">YOUR LITTLE COMPANION</p>
           <h1>Pet Care <span>🐾</span></h1>
           <p className="pet-care-subtitle">
