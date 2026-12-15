@@ -1,0 +1,390 @@
+/* ===== Planner Page ===== */
+.planner-page {
+  --planner-bg: #f7f4ed;
+  --planner-surface: #fffdf8;
+  --planner-text: #302a25;
+  --planner-muted: #897e72;
+  --planner-coffee: #79583f;
+  --planner-coffee-dark: #60432f;
+  --planner-sage: #a4ad91;
+  --planner-line: #e8e1d6;
+
+  min-height: 100vh;
+  background: var(--planner-bg);
+  color: var(--planner-text);
+  font-family: inherit;
+}
+
+/* ===== Navbar ===== */
+.planner-nav {
+  min-height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--planner-surface);
+  border-bottom: 1px solid var(--planner-line);
+}
+
+.planner-logo {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--planner-coffee);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.planner-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.planner-nav-links button,
+.planner-nav button {
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--planner-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.planner-nav-links button:hover,
+.planner-nav button:hover {
+  color: var(--planner-coffee);
+}
+
+/* ===== Main Content ===== */
+.planner-content {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 46px 30px 70px;
+}
+
+/* ===== Heading ===== */
+.planner-heading > p {
+  color: var(--planner-coffee);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.planner-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(32px, 4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.planner-heading span {
+  color: var(--planner-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ===== Planner Card ===== */
+.planner-card {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid var(--planner-line);
+  border-radius: 22px;
+  background: var(--planner-surface);
+  box-shadow: 0 5px 18px rgba(67, 48, 31, 0.035);
+}
+
+.planner-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.planner-card-header p {
+  color: var(--planner-coffee);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.planner-card-header h2 {
+  margin-top: 6px;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.planner-card-header button {
+  flex-shrink: 0;
+  padding: 11px 17px;
+  border: 1px solid var(--planner-coffee);
+  border-radius: 999px;
+  background: var(--planner-coffee);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.planner-card-header button:hover {
+  background: var(--planner-coffee-dark);
+  transform: translateY(-1px);
+}
+
+/* ===== Days ===== */
+.planner-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  margin: 28px 0;
+}
+
+.planner-day {
+  padding: 14px 5px;
+  border: 1px solid var(--planner-line);
+  border-radius: 13px;
+  background: #faf7f1;
+  color: var(--planner-text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.planner-day:hover {
+  border-color: #cfc1ae;
+}
+
+.planner-day span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--planner-muted);
+  font-size: 10px;
+}
+
+.planner-day strong {
+  font-size: 17px;
+}
+
+.planner-day.active {
+  border-color: var(--planner-coffee);
+  background: var(--planner-coffee);
+  color: white;
+}
+
+.planner-day.active span {
+  color: #f0e6dc;
+}
+
+/* ===== Tasks ===== */
+.planner-task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-top: 1px solid #eee8de;
+  transition: background 0.2s ease;
+}
+
+.planner-check {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1.5px solid #c9bdad;
+  border-radius: 7px;
+}
+
+.planner-task h3 {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.planner-task p {
+  color: var(--planner-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.planner-task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.planner-check.completed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--planner-sage);
+  background: var(--planner-sage);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.planner-task-info.completed h3 {
+  color: #a49a8e;
+  text-decoration: line-through;
+}
+
+.planner-task-info.completed p {
+  color: #b0a69a;
+}
+
+.delete-task {
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid #eadbd4;
+  border-radius: 9px;
+  background: #f8efea;
+  color: #986d5d;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-task:hover {
+  background: #f0e2da;
+  transform: translateY(-1px);
+}
+
+/* ===== Add Task Form ===== */
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--planner-line);
+  border-radius: 16px;
+  background: #f8f5ee;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 180px;
+  padding: 13px 15px;
+  border: 1px solid var(--planner-line);
+  border-radius: 10px;
+  outline: none;
+  background: var(--planner-surface);
+  color: var(--planner-text);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.task-form input:focus {
+  border-color: var(--planner-sage);
+}
+
+.task-form input::placeholder {
+  color: #a49a8e;
+}
+
+.task-form button {
+  padding: 12px 19px;
+  border: 1px solid var(--planner-coffee);
+  border-radius: 999px;
+  background: var(--planner-coffee);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.task-form button:hover {
+  background: var(--planner-coffee-dark);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .planner-nav {
+    padding: 18px 5%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .planner-nav-links {
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  .planner-content {
+    padding: 34px 5% 50px;
+  }
+
+  .planner-heading {
+    text-align: center;
+  }
+
+  .planner-card {
+    padding: 22px;
+  }
+
+  .planner-days {
+    display: flex;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .planner-day {
+    min-width: 54px;
+    flex-shrink: 0;
+  }
+
+  .planner-task {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .delete-task,
+  .edit-task {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .planner-nav-links {
+    gap: 10px 15px;
+  }
+
+  .planner-nav-links button {
+    font-size: 12px;
+  }
+
+  .planner-heading h1 {
+    font-size: 32px;
+  }
+
+  .planner-card {
+    padding: 17px;
+  }
+
+  .planner-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-form {
+    padding: 14px;
+  }
+
+  .task-form input {
+    min-width: 100%;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+}

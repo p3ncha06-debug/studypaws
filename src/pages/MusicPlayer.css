@@ -1,0 +1,192 @@
+
+.music-player {
+  width: 100%;
+  max-width: 360px;
+  margin: 28px auto;
+  padding: 22px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #202421, #111514 75%);
+  color: #f4f1e9;
+  box-shadow: 0 16px 40px rgba(40, 48, 38, 0.16);
+  font-family: inherit;
+}
+
+.music-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.music-eyebrow {
+  margin: 0 0 8px;
+  color: #a8b69b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.music-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.music-subtitle {
+  margin: 7px 0 0;
+  color: #a7aaa3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.music-play-button {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background: #343b34;
+  color: #e6eddf;
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.music-play-button:hover {
+  background: #465344;
+  transform: scale(1.04);
+}
+
+.music-play-button.playing {
+  background: #60745d;
+}
+
+.music-track-list {
+  padding: 18px 0;
+}
+
+.music-section-label {
+  margin: 0 0 10px;
+  color: #8d948b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.music-track {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #dedfd9;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.music-track:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.music-track.selected {
+  background: rgba(174, 194, 162, 0.13);
+  color: #e6efdd;
+}
+
+.music-track-number {
+  width: 12px;
+  color: #888e85;
+  font-size: 11px;
+  text-align: center;
+}
+
+.music-track.selected .music-track-number {
+  color: #b7c9a9;
+}
+
+.music-now-playing {
+  margin-left: auto;
+  color: #a8c09c;
+  font-size: 10px;
+}
+
+.music-volume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  color: #c4c7c0;
+  font-size: 12px;
+}
+
+.music-volume input {
+  width: 42%;
+  accent-color: #a9bd9b;
+  cursor: pointer;
+}
+
+.music-ambience {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: transparent;
+  color: #e0e1db;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.music-switch {
+  min-width: 46px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #343a35;
+  color: #c7cbc3;
+  font-size: 11px;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.music-ambience.enabled .music-switch {
+  background: #667c60;
+  color: #fff;
+}
+
+.music-message {
+  margin: 14px 0 0;
+  color: #e8c2a7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .music-heading h2 {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,166 @@
+.register-page {
+  min-height: 100vh;
+  background: #fff9f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 45px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.register-animal {
+  width: 80px;
+  height: 80px;
+  background: #e9f4eb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  margin: 0 auto 20px;
+}
+
+.register-small {
+  text-align: center;
+  color: #6ca27c;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.register-card h1 {
+  text-align: center;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.register-description {
+  text-align: center;
+  color: #888;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.register-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.register-card label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.register-card input {
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  outline: none;
+}
+
+.register-card input:focus {
+  border-color: #8db596;
+}
+
+.register-submit {
+  border: none;
+  background: #8db596;
+  color: white;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: #eee;
+  flex: 1;
+}
+
+.google-btn {
+  width: 100%;
+  border: 1px solid #e5e5e5;
+  background: white;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login-text {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.login-link {
+  border: none;
+  background: none;
+  color: #6ca27c;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 5px;
+}
+
+.back-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+}
+
+.password-toggle:hover {
+  transform: translateY(-50%) scale(1.1);
+}

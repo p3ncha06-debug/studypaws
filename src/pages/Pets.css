@@ -1,0 +1,484 @@
+/* ===== Pets Page ===== */
+.pets-page {
+  --pets-bg: #f7f4ed;
+  --pets-surface: #fffdf8;
+  --pets-text: #302a25;
+  --pets-muted: #897e72;
+  --pets-coffee: #79583f;
+  --pets-coffee-dark: #60432f;
+  --pets-sage: #a4ad91;
+  --pets-line: #e8e1d6;
+
+  min-height: 100vh;
+  background: var(--pets-bg);
+  color: var(--pets-text);
+  font-family: inherit;
+}
+
+/* ===== Navigation ===== */
+.pets-nav {
+  min-height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--pets-surface);
+  border-bottom: 1px solid var(--pets-line);
+}
+
+.pets-logo {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--pets-coffee);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pets-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.pets-nav-links button,
+.pets-nav button {
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--pets-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pets-nav-links button:hover,
+.pets-nav button:hover {
+  color: var(--pets-coffee);
+}
+
+/* ===== Main Content ===== */
+.pets-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 46px 30px 70px;
+}
+
+.pets-heading > p,
+.locked-header > p,
+.pets-eyebrow,
+.selected-pet-label {
+  color: var(--pets-coffee);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pets-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.pets-heading span {
+  color: var(--pets-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ===== Selected Pet Card ===== */
+.pet-card {
+  margin-top: 32px;
+  padding: 36px 28px;
+  border: 1px solid var(--pets-line);
+  border-radius: 22px;
+  background: var(--pets-surface);
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(67, 48, 31, 0.035);
+}
+
+.pet-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid #dce2d2;
+  border-radius: 999px;
+  background: #eef0e7;
+  color: #5e6b50;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.pet-animal {
+  margin: 20px 0 5px;
+  font-size: 110px;
+  line-height: 1.3;
+}
+
+.pet-card h2 {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+}
+
+.pet-description {
+  margin-top: 5px;
+  color: var(--pets-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pet-mood {
+  margin-top: 8px;
+  font-size: 25px;
+}
+
+.pet-card-animal {
+  margin-bottom: 8px;
+  font-size: 55px;
+}
+
+/* ===== Pet Level & XP ===== */
+.pet-level {
+  max-width: 500px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+
+.pet-level > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--pets-muted);
+  font-size: 13px;
+}
+
+.pet-level strong {
+  color: var(--pets-text);
+}
+
+.pet-xp-bar {
+  height: 9px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ece6dc;
+}
+
+.pet-xp-bar div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pets-sage);
+  transition: width 0.3s ease;
+}
+
+.pet-message {
+  margin-top: 24px;
+  padding: 15px;
+  border: 1px solid var(--pets-line);
+  border-radius: 13px;
+  background: #f7f3eb;
+  color: var(--pets-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ===== Pet Care Entry ===== */
+.pet-care-entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 22px;
+  border: 1px solid var(--pets-line);
+  border-radius: 20px;
+  background: #f1f0e8;
+}
+
+.pet-care-entry-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pets-line);
+  border-radius: 15px;
+  background: var(--pets-surface);
+  font-size: 28px;
+}
+
+.pet-care-entry-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pet-care-entry-text h2 {
+  margin: 0 0 6px;
+  color: var(--pets-text);
+  font-size: 17px;
+}
+
+.pet-care-entry-text p {
+  margin: 0;
+  color: var(--pets-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pet-care-entry button,
+.selected-pet button {
+  padding: 11px 16px;
+  border: 1px solid var(--pets-coffee);
+  border-radius: 999px;
+  background: var(--pets-coffee);
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pet-care-entry button:hover:not(:disabled),
+.selected-pet button:hover:not(:disabled) {
+  background: var(--pets-coffee-dark);
+  transform: translateY(-1px);
+}
+
+.pet-care-entry button:disabled,
+.selected-pet button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Pet Collection ===== */
+.pet-collection,
+.locked-pets {
+  margin-top: 42px;
+}
+
+.pet-collection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pet-collection-heading h2,
+.locked-header h2 {
+  margin-top: 7px;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.pet-collection-heading > span {
+  color: var(--pets-muted);
+  font-size: 13px;
+}
+
+.pet-grid,
+.locked-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.pet-item,
+.locked-card {
+  min-width: 0;
+  padding: 22px 14px;
+  border: 1px solid var(--pets-line);
+  border-radius: 18px;
+  background: var(--pets-surface);
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.pet-item-emoji {
+  margin-bottom: 10px;
+  font-size: 45px;
+}
+
+.pet-item h3 {
+  margin: 6px 0;
+  color: var(--pets-text);
+  font-size: 15px;
+}
+
+.pet-item p {
+  min-height: 34px;
+  color: var(--pets-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pet-item button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 8px;
+  border: 1px solid var(--pets-line);
+  border-radius: 9px;
+  background: #f5f0e7;
+  color: var(--pets-coffee);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pet-item button:hover:not(:disabled) {
+  background: #ece4d7;
+}
+
+.pet-item.selected {
+  border-color: var(--pets-sage);
+  background: #f4f4ec;
+}
+
+.pet-item.selected button {
+  border-color: var(--pets-coffee);
+  background: var(--pets-coffee);
+  color: white;
+}
+
+.pet-item.locked,
+.locked-card.locked {
+  opacity: 0.55;
+}
+
+.pet-item button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.locked-card {
+  font-size: 48px;
+}
+
+.locked-card span {
+  display: block;
+  margin-top: 8px;
+  color: var(--pets-muted);
+  font-size: 11px;
+}
+
+.locked-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.locked-card:not(.locked):hover {
+  transform: translateY(-3px);
+  border-color: #cfc1ae;
+  box-shadow: 0 8px 22px rgba(67, 48, 31, 0.06);
+}
+
+.locked-card.selected {
+  border: 2px solid var(--pets-sage);
+  opacity: 1;
+}
+
+.pets-message {
+  max-width: 900px;
+  margin: 18px auto;
+  padding: 14px 18px;
+  border: 1px solid var(--pets-line);
+  border-radius: 13px;
+  background: #f1f0e8;
+  color: var(--pets-coffee);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pets-loading {
+  padding: 40px;
+  color: var(--pets-muted);
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .pets-nav {
+    padding: 18px 5%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pets-nav-links {
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  .pets-content {
+    padding: 34px 5% 50px;
+  }
+
+  .pets-heading {
+    text-align: center;
+  }
+
+  .pet-card {
+    padding: 30px 20px;
+  }
+
+  .pet-grid,
+  .locked-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pet-care-entry {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .pet-care-entry-text {
+    min-width: 150px;
+  }
+
+  .pet-care-entry button {
+    width: 100%;
+  }
+
+  .pet-collection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .pets-nav-links {
+    gap: 10px 15px;
+  }
+
+  .pets-nav-links button {
+    font-size: 12px;
+  }
+
+  .pets-heading h1 {
+    font-size: 32px;
+  }
+
+  .pet-animal {
+    font-size: 90px;
+  }
+
+  .pet-grid,
+  .locked-grid {
+    gap: 10px;
+  }
+
+  .pet-item,
+  .locked-card {
+    padding: 17px 10px;
+  }
+}
