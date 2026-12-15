@@ -234,7 +234,10 @@ export default function PetCare({ onBack }) {
         <div>
           <button
             type="button"
-            onClick={handleBack}
+           onClick={() => {
+  alert("ปุ่ม Back ทำงานแล้ว!");
+  handleBack();
+}}
             style={{
               padding: "10px 18px",
               marginBottom: "16px",
